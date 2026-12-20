@@ -1,0 +1,17 @@
+# Verify station availability and year coverage on ndbc.noaa.gov before running.
+target_station: "44025"
+neighbor_stations: ["44065", "44009", "44017"]
+start_year: 2016
+end_year: 2025
+horizons: [6, 12, 24, 48]     # hours ahead
+lookback: 72                  # hours of history for sequence models
+max_gap_fill_hours: 3         # short-gap forward fill only
+paths:
+  raw: data/raw
+  processed: data/processed
+  reports: reports
+split:
+  test_start: "2024-01-01"    # final untouched test period starts here
+  n_folds: 4                  # rolling-origin folds before test_start
+  fold_days: 90
+  gap_hours: 48               # >= max horizon, prevents target overlap across the boundary

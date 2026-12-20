@@ -1,0 +1,14 @@
+model: lstm
+hidden_size: 96
+num_layers: 2
+dropout: 0.2
+quantiles: [0.1, 0.5, 0.9]   # pinball loss; median is used as the point forecast
+lr: 0.001
+weight_decay: 0.0001
+batch_size: 256
+epochs: 40
+patience: 6
+grad_clip: 1.0
+val_fraction: 0.1
+seeds: [0, 1, 2]
+num_workers: 0
